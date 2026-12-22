@@ -266,6 +266,7 @@ function show(v){
   if(v==='stu') renderStu();
   if(v==='fol') renderFol();
   if(v==='fb') renderFb();
+  wrapTables(document.querySelector('main'));
   window.scrollTo({top:0});
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
@@ -393,7 +394,7 @@ function renderAna(){
     '<div class="kpi"><b style="color:var(--na)">'+ar(L.ungraded)+'</b><span>غير مرصود</span><small class="muted">لا يُحسب ضمن من يحتاجون دعمًا</small></div>'+
     '</div>';
   h+='<h3>توزيع الفئات العامة</h3>'+legendDist();
-  ks.forEach(k=>{ h+='<div style="display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin-bottom:6px"><b>'+measName(k)+'</b>'+distBar(S[k].cats,S[k].n)+'</div>'; });
+  ks.forEach(k=>{ h+='<div class="distrow"><b>'+measName(k)+'</b>'+distBar(S[k].cats,S[k].n)+'</div>'; });
   h+='</div>';
   // comparison table
   if(ks.length>=1){
@@ -505,6 +506,7 @@ function renderStu(){
     t+='</tbody></table>';
     if(!rows.length) t='<div class="empty">لا يوجد '+W.sts+' مطابقون للتصفية.</div>';
     $('#stuTable').innerHTML=t;
+    wrapTables($('#stuTable'));
     $('#stuCount').textContent='العدد المعروض: '+ar(rows.length)+' من '+ar(st.length);
     $$('#stuTable tr[data-open]').forEach(tr=>tr.onclick=()=>openStudent(tr.dataset.open));
     window._stuRows=rows;
@@ -621,7 +623,7 @@ function studentDoc(s, forPrint){
 function findStu(key){ return buildStudents().find(s=>s.key===key); }
 function openStudent(key){
   const s=findStu(key); if(!s) return; currentStu=key;
-  $('#modalBody').innerHTML=studentDoc(s,false);
+  $('#modalBody').innerHTML=studentDoc(s,false); wrapTables($('#modalBody'));
   $('#modal').classList.add('on'); document.body.style.overflow='hidden';
   bindFolForm(s);
 }
@@ -640,7 +642,22 @@ function bindFolForm(s){
   $$('#modalBody [data-fst]').forEach(sel=>sel.onchange=()=>{ FOL[s.key][+sel.dataset.fst].status=sel.value; save(LS_FOL,FOL); toast('تم تحديث حالة الجلسة'); });
   $$('#modalBody [data-fdel]').forEach(btn=>btn.onclick=()=>{ if(confirm('حذف هذه الجلسة؟')){ FOL[s.key].splice(+btn.dataset.fdel,1); save(LS_FOL,FOL); openStudent(s.key); } });
 }
-function printHTML(html){ const p=$('#printArea'); p.innerHTML=html; window.print(); }
+function wrapTables(root){
+  root.querySelectorAll('table').forEach(t=>{
+    if(t.parentElement && t.parentElement.classList.contains('tblwrap')) return;
+    const w=document.createElement('div'); w.className='tblwrap';
+    t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+  if(window.innerWidth<=640){
+    root.querySelectorAll('.tblwrap').forEach(w=>{
+      if(w.scrollWidth>w.clientWidth+2 && !(w.nextElementSibling&&w.nextElementSibling.classList.contains('scrollhint'))){
+        const h=document.createElement('div'); h.className='scrollhint'; h.textContent='اسحب الجدول يمينًا ويسارًا لعرض بقية الأعمدة';
+        w.parentNode.insertBefore(h,w.nextSibling);
+      }
+    });
+  }
+}
+function printHTML(html){ const p=$('#printArea'); p.innerHTML=html; wrapTables(p); window.print(); }
 function supportStudents(){ return buildStudents().filter(s=>{ const r=s.recs[s.latest]; return r.cat==='bad'||r.mathCat==='bad'||r.sciCat==='bad'||(s.status&&s.status.target); }).sort((a,b)=>(a.recs[a.latest].total??999)-(b.recs[b.latest].total??999)); }
 function batchPrint(){ const L=supportStudents(); if(!L.length){ toast('لا يوجد طلاب دعم وفق النتائج المرفوعة'); return; } printHTML(L.map((s,i)=>'<div class="'+(i?'pb':'')+'">'+studentDoc(s,true)+'</div>').join('')); }
 function printList(){
@@ -732,7 +749,7 @@ function adminFeedback(){
   [['عدد '+W.sts,'n',false],['النسبة الإجمالية','totalAll',true],['متوسط الرياضيات','math',true],['متوسط العلوم','sci',true]].forEach(([nm,f,p])=>{ h+='<tr><td class="name">'+nm+'</td>'+ks.map(k=>'<td>'+(p?pct(S[k][f]):ar(S[k][f]))+'</td>').join('')+(ks.length>1?'<td class="'+(p?diffCls(S[last][f]-S[ks[0]][f]):'')+'">'+(p?diff(S[last][f]-S[ks[0]][f]):'—')+'</td>':'')+'</tr>'; });
   [['نسبة المتمكنين',s=>s.n?s.cats.ok/s.n*100:null],['نسبة القريبين من التمكن',s=>s.n?s.cats.mid/s.n*100:null],['نسبة من يحتاجون دعمًا (الفئة العامة)',s=>s.n?s.cats.bad/s.n*100:null]].forEach(([nm,f])=>{ h+='<tr><td class="name">'+nm+'</td>'+ks.map(k=>'<td>'+pct(f(S[k]))+'</td>').join('')+(ks.length>1?'<td class="'+diffCls(f(L)-f(S[ks[0]]))+'">'+diff(f(L)-f(S[ks[0]]))+'</td>':'')+'</tr>'; });
   h+='</tbody></table>'+legendDist();
-  ks.forEach(k=>{ h+='<div style="display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin-bottom:4px"><b>'+measName(k)+'</b>'+distBar(S[k].cats,S[k].n)+'</div>'; });
+  ks.forEach(k=>{ h+='<div class="distrow"><b>'+measName(k)+'</b>'+distBar(S[k].cats,S[k].n)+'</div>'; });
   h+='</div>';
   h+='<div class="sec"><h3>ثانيًا: المجالات ذات الأولوية</h3><ol>'+doms.slice(0,3).map(d=>'<li>'+esc(d.name)+' ('+(d.subj==='math'?'الرياضيات':'العلوم')+'): '+pct(d.v)+' — '+CATN[catOf(d.v)]+'</li>').join('')+'</ol></div>';
   h+='<div class="sec"><h3>ثالثًا: متابعة إغلاق فجوات المعالجة</h3><table><tbody>'+
@@ -770,7 +787,7 @@ function parentCard(s){
   h+='<div class="sign"><div>معلم المادة</div><div>مدير المدرسة<br>'+ed('principal')+'</div><div>توقيع '+W.parent+'</div></div>'+docFoot()+'</div>';
   return h;
 }
-function parentFeedback(){ const L=supportStudents(); if(!L.length) return '<div class="empty">لا يوجد طلاب دعم وفق النتائج المرفوعة.</div>'; return '<div class="fb-doc" style="max-width:none">'+L.map(s=>parentCard(s)).join('')+'</div>'; }
+function parentFeedback(){ const L=supportStudents(); if(!L.length) return '<div class="empty">لا يوجد طلاب دعم وفق النتائج المرفوعة.</div>'; return '<div class="fb-doc" style="max-width:none">'+L.map((s,i)=>'<div class="'+(i?'pb ':'')+'pcwrap">'+parentCard(s)+'</div>').join('')+'</div>'; }
 function renderFb(){
   const box=$('#fbBox');
   if(!activeKeys().length){ box.innerHTML=noData('مركز التغذية الراجعة من داخل المدرسة'); return; }
@@ -778,7 +795,7 @@ function renderFb(){
     '<div class="grid g4" style="margin-bottom:10px"><div><label class="f">مدير المدرسة</label><input type="text" id="fbPrincipal" value="'+esc(fv('principal'))+'"></div><div><label class="f">معلم الرياضيات</label><input type="text" id="fbTM" value="'+esc(fv('teacher_math'))+'"></div><div><label class="f">معلم العلوم</label><input type="text" id="fbTS" value="'+esc(fv('teacher_sci'))+'"></div><div><label class="f">وكيل الشؤون التعليمية</label><input type="text" id="fbDep" value="'+esc(fv('deputy'))+'"></div></div>'+
     '<button class="btn gold" id="printFb">طباعة / حفظ التغذية الراجعة</button></div><div id="fbDoc"></div>';
   box.innerHTML=h;
-  const draw=()=>{ const d=$('#fbDoc'); d.innerHTML=fbType==='math'?teacherFeedback('math'):fbType==='sci'?teacherFeedback('sci'):fbType==='admin'?adminFeedback():parentFeedback(); bindEd(d); };
+  const draw=()=>{ const d=$('#fbDoc'); d.innerHTML=fbType==='math'?teacherFeedback('math'):fbType==='sci'?teacherFeedback('sci'):fbType==='admin'?adminFeedback():parentFeedback(); bindEd(d); wrapTables(d); };
   $$('#fbBox .fbtypes button').forEach(b=>b.onclick=()=>{ fbType=b.dataset.fb; $$('#fbBox .fbtypes button').forEach(x=>x.classList.toggle('on',x===b)); draw(); });
   [['fbPrincipal','principal'],['fbTM','teacher_math'],['fbTS','teacher_sci'],['fbDep','deputy']].forEach(([id,k])=>{ $('#'+id).oninput=e=>{ FBS[k]=e.target.value.trim(); save(LS_FB,FBS); draw(); }; });
   $('#printFb').onclick=()=>printHTML($('#fbDoc').innerHTML);

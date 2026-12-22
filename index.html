@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منصة تحليل الاختبارات المعيارية والمعالجة</title>
 <meta name="description" content="منصة لتحليل نتائج الاختبارات المعيارية: القياس التشخيصي وقياس التقدم وقياس الأثر، وتقارير الطلاب الفردية، ومتابعة معالجة المهارات غير المتقنة، والتغذية الراجعة من داخل المدرسة. تعمل على الجهاز دون رفع البيانات.">
 <meta name="theme-color" content="#0a1f44">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="topbar">
@@ -73,7 +73,7 @@
    <h2>رفع ملفات النتائج (إكسل)</h2>
    <p class="muted">ارفع ملفًا واحدًا أو أكثر بصيغة ملف الوزارة المعتمدة، ويمكن إضافة اختبارات متتابعة بلا حد (الرابع، الخامس، ...) ومقارنة جميع الاختبارات المرفوعة (ورقة «نتائج الطلاب» أو «النتائج الخام»). تتعرف المنصة تلقائيًا على المدرسة والصف والجنس ونوع القياس والمجالات. يكفي ملف واحد للحصول على التحليل الكامل وتقارير الطلاب وخطط المعالجة.</p>
    <div class="slots" id="slots"></div>
-   <input type="file" id="fileInput" class="hidden" accept=".xlsx,.xls">
+   <input type="file" id="fileInput" class="hidden" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/octet-stream">
    <div id="upMsg"></div>
    <div style="margin-top:10px">
     <button class="btn green" id="multiUp">رفع عدة ملفات بالتتابع</button>
@@ -98,6 +98,6 @@
  <div class="cp">© ١٤٤٨هـ عبدالله خالد العتيبي – جميع الحقوق محفوظة، يُمنع النسخ أو إعادة النشر دون إذن</div>
 </footer>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
