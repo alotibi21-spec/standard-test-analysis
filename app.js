@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const MEAS=[{k:'diag',name:'القياس التشخيصي',short:'التشخيصي',date:'١ ديسمبر'},{k:'prog',name:'قياس التقدم',short:'التقدم',date:'١٥ ديسمبر'},{k:'impact',name:'قياس الأثر',short:'الأثر',date:'٢٩ ديسمبر'}];
 const MK={diag:0,prog:1,impact:2};
 const LS_DATA='stdtest_data_v1', LS_FOL='stdtest_follow_v1', LS_FB='stdtest_fb_v1';
-const CREDIT='فكرة وتصميم: عضو الفريق التنفيذي بمحافظة الدوادمي - قطاع السر - عبدالله خالد العتيبي';
+const CREDIT='عضو الفريق التنفيذي بمحافظة الدوادمي - قطاع السر - عبدالله خالد العتيبي';
 const COPY='© ١٤٤٨هـ عبدالله خالد العتيبي – جميع الحقوق محفوظة، يُمنع النسخ أو إعادة النشر دون إذن';
 
 /* ---------- أدوات ---------- */
