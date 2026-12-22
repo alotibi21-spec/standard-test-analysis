@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة تحليل الاختبارات المعيارية والمعالجة</title>
+<meta name="description" content="منصة لتحليل نتائج الاختبارات المعيارية: القياس التشخيصي وقياس التقدم وقياس الأثر، وتقارير الطلاب الفردية، ومتابعة معالجة المهارات غير المتقنة، والتغذية الراجعة من داخل المدرسة. تعمل على الجهاز دون رفع البيانات.">
+<meta name="theme-color" content="#0a1f44">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">
+  <img class="logo" src="assets/moe_logo.png" alt="شعار وزارة التعليم">
+  <div class="bt">
+   <div class="org">الفريق التنفيذي بمحافظة الدوادمي – قطاع السر</div>
+   <h1><span>منصة تحليل الاختبارات المعيارية والمعالجة</span></h1>
+   <div class="sub">القياس التشخيصي • قياس التقدم • قياس الأثر — الرياضيات والعلوم</div>
+  </div>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button data-v="home" class="on">الرئيسية ومسار الدورة</button>
+  <button data-v="up">رفع الملفات</button>
+  <button data-v="ana">التحليل والمقارنة</button>
+  <button data-v="stu">الطلاب والتقارير</button>
+  <button data-v="fol">متابعة المعالجة</button>
+  <button data-v="fb">التغذية الراجعة الداخلية</button>
+ </nav>
+</header>
+<main>
+ <div class="privacy"><span>🔒</span><span>خصوصية تامة: تُقرأ ملفات الإكسل وتُحلَّل داخل متصفحك فقط، ولا تُرسل بيانات الطلاب إلى أي خادم، وتُحفظ سجلات المتابعة على جهازك.</span></div>
+
+ <section class="view on" id="v-home">
+  <div class="hero"><h2>من القياس إلى المعالجة</h2><p>ارفع ملف نتائج مدرستك في القياس التشخيصي أو قياس التقدم أو قياس الأثر، لتحصل على تحليل شامل للمدرسة والمجالات، ومقارنة بين القياسات، وتقرير فردي وخطة معالجة لكل طالب، وسجل لمتابعة معالجة القصور، وتغذية راجعة من داخل المدرسة جاهزة للطباعة.</p></div>
+  <div class="card">
+   <h2>مسار دورة الاختبارات المعيارية — الحلقة الأولى</h2>
+   <div class="muted" style="margin-bottom:10px">١ – ٣١ ديسمبر ٢٠٢٦م / ٢١ جمادى الآخرة – ٢٢ رجب ١٤٤٨هـ</div>
+   <div id="countBox"></div>
+   <div class="road" id="road"></div>
+   <div class="arrive">
+    <div>تصل النتائج للمدرسة خلال يوم عمل</div>
+    <div>نتائج للمدرسة خلال يوم عمل</div>
+    <div>تصل النتائج للمدرسة خلال يوم عمل</div>
+   </div>
+   <h3>الأدوار والمسؤوليات</h3>
+   <div class="roles">
+    <div class="role"><b>الإدارة العامة لتقويم الأداء</b><p>تصدّر نتائج كل قياس وترسلها إلى إدارات التعليم خلال يوم عمل من انتهاء فترة الإتاحة.</p></div>
+    <div class="role"><b>إدارة التعليم</b><p>توصل النتائج إلى المدارس فور استلامها، وتحللها، وتعدّ التقارير وخطط المعالجة.</p></div>
+    <div class="role"><b>المدرسة والمعلم</b><p>تنفّذ المعالجة داخل الصف وفق النتائج، وتتابع أثرها على أداء الطلاب.</p></div>
+   </div>
+   <h3 id="phaseDetailTitle">تفاصيل المرحلة وقائمة الاستعداد</h3>
+   <div id="phaseDetail"></div>
+  </div>
+  <div class="card">
+   <h2>معايير تصنيف الأداء المعتمدة</h2>
+   <div class="legend">
+    <span class="pill c-ok">متمكن: ٨٠٪ فأعلى</span>
+    <span class="pill c-mid">قريب من التمكن: من ٥٠٪ إلى أقل من ٨٠٪</span>
+    <span class="pill c-bad">يحتاج دعمًا: أقل من ٥٠٪</span>
+    <span class="pill c-na">غير مرصود: لم تُرصد درجته، ولا يُحسب ضمن من يحتاجون دعمًا</span>
+   </div>
+   <div class="small muted">خطوات الاستخدام: ١) ارفع ملفات النتائج من تبويب «رفع الملفات». ٢) اطّلع على التحليل والمقارنة. ٣) افتح تقرير كل طالب وخطة معالجته. ٤) سجّل جلسات المعالجة وتابعها. ٥) أصدر التغذية الراجعة الداخلية للمعلمين وإدارة المدرسة وأولياء الأمور.</div>
+  </div>
+  <div class="card credit-home">
+   <div><b>فكرة وتصميم:</b> عضو الفريق التنفيذي بمحافظة الدوادمي - قطاع السر - عبدالله خالد العتيبي</div>
+   <div><a href="https://wa.me/966504153442" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#1f8a5b" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"/><path fill="#fff" d="M22.9 19.3c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.2-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.4.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/></svg> للتواصل: ٠٥٠٤١٥٣٤٤٢</a></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-up">
+  <div class="card">
+   <h2>رفع ملفات النتائج (إكسل)</h2>
+   <p class="muted">ارفع ملفًا واحدًا أو أكثر بصيغة ملف الوزارة المعتمدة، ويمكن إضافة اختبارات متتابعة بلا حد (الرابع، الخامس، ...) ومقارنة جميع الاختبارات المرفوعة (ورقة «نتائج الطلاب» أو «النتائج الخام»). تتعرف المنصة تلقائيًا على المدرسة والصف والجنس ونوع القياس والمجالات. يكفي ملف واحد للحصول على التحليل الكامل وتقارير الطلاب وخطط المعالجة.</p>
+   <div class="slots" id="slots"></div>
+   <input type="file" id="fileInput" class="hidden" accept=".xlsx,.xls">
+   <div id="upMsg"></div>
+   <div style="margin-top:10px">
+    <button class="btn green" id="multiUp">رفع عدة ملفات بالتتابع</button>
+    <button class="btn" id="addSlot">إضافة اختبار جديد (الرابع، الخامس...)</button>
+    <button class="btn gold" id="goAna">عرض التحليل والمقارنة</button>
+    <button class="btn gray" id="clearAll">مسح جميع الملفات المرفوعة</button>
+   </div>
+  </div>
+  <div class="card" id="fileSummary"></div>
+ </section>
+
+ <section class="view" id="v-ana"><div id="anaBox"></div></section>
+ <section class="view" id="v-stu"><div id="stuBox"></div></section>
+ <section class="view" id="v-fol"><div id="folBox"></div></section>
+ <section class="view" id="v-fb"><div id="fbBox"></div></section>
+</main>
+<div class="modal" id="modal"><div class="box"><div class="mhead noprint"><b id="modalTitle" style="color:#0a1f44;font-size:1.2rem">تقرير الطالب الفردي وخطة المعالجة</b><div><button class="btn gold sm" id="printStu">طباعة / حفظ التقرير</button> <button class="btn gray sm" id="closeModal">إغلاق</button></div></div><div id="modalBody"></div></div></div>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+<footer>
+ <div class="cr">فكرة وتصميم: عضو الفريق التنفيذي بمحافظة الدوادمي - قطاع السر - عبدالله خالد العتيبي</div>
+ <div class="cp">© ١٤٤٨هـ عبدالله خالد العتيبي – جميع الحقوق محفوظة، يُمنع النسخ أو إعادة النشر دون إذن</div>
+</footer>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
